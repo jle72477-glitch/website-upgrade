@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Tennis & More AZ — Arizona's Premier Table Tennis Club</title>
+    <meta name="description"
+        content="10 professional tables, elite coaching, leagues, and open play. Located in Gilbert, AZ. Open 6 days a week.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ════════════════════════════════════════════════════════
+       DESIGN SYSTEM — Modern Athletic
+       ════════════════════════════════════════════════════════ */
+        :root {
+            --bg: #0a0a0f;
+            --bg-card: #111118;
+            --bg-card-hover: #16161f;
+            --bg-surface: #0e0e15;
+            --accent: #0096FF;
+            --accent-bright: #33adff;
+            --accent-glow: rgba(0, 150, 255, 0.35);
+            --accent-subtle: rgba(0, 150, 255, 0.08);
+            --accent-border: rgba(0, 150, 255, 0.2);
+            --text-primary: #f0f2f8;
+            --text-secondary: #9ba4b8;
+            --text-muted: #5c6478;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --warning-bg: rgba(255, 180, 50, 0.08);
+            --warning-border: rgba(255, 180, 50, 0.2);
+            --warning-text: #ffcc66;
+            --green: #00e87b;
+            --green-glow: rgba(0, 232, 123, 0.2);
+            --radius-sm: 8px;
+            --radius: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --transition: 250ms var(--ease);
+            --font-display: 'Montserrat', 'Inter', sans-serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        /* ─── RESET ──────────────────────────────────── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 150, 255, 0.3);
+            border-radius: 99px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ─── ANNOUNCEMENT BAR ───────────────────────── */
+        .announcement {
+            background: var(--warning-bg);
+            border-bottom: 1px solid var(--warning-border);
+            padding: 0.7rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            position: relative;
+            z-index: 100;
+        }
+
+        .announcement p {
+            font-size: 0.82rem;
+            color: var(--warning-text);
+            font-weight: 500;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .announcement-close {
+            background: none;
+            border: none;
+            color: var(--warning-text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity var(--transition);
+            padding: 0.2rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .announcement-close:hover {
+            opacity: 1;
+        }
+
+        .announcement.dismissed {
+            display: none;
+        }
+
+        /* ─── NAV ────────────────────────────────────── */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(24px) saturate(1.6);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.9rem 0;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .nav-logo {
+            width: 38px;
+            height: 38px;
+            background: var(--accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: white;
+            font-family: var(--font-display);
+        }
+
+        .nav-brand-text {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-brand-text span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .nav-links a {
+            padding: 0.45rem 0.85rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            transition: all var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+            background: var(--accent-subtle);
+        }
+
+        .nav-cta {
+            background: var(--accent) !important;
+            color: white !important;
+            font-weight: 600 !important;
+            padding: 0.5rem 1.1rem !important;
+            border-radius: var(--radius-sm) !important;
+            box-shadow: 0 0 20px var(--accent-glow);
+            transition: all var(--transition) !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 30px var(--accent-glow) !important;
+        }
+
+        /* Mobile nav toggle */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.4rem;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* ─── HERO ────────────────────────────────────── */
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+        }
+
+        .hero-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to bottom, transparent 30%, var(--bg) 100%),
+                linear-gradient(135deg, rgba(0, 150, 255, 0.08) 0%, transparent 60%);
+        }
+
+        /* Animated grid overlay */
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(rgba(0, 150, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 150, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 0%, transparent 80%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 6rem 0 4rem;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 1rem;
+            border: 1px solid var(--accent-border);
+            border-radius: 999px;
+            background: var(--accent-subtle);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent-bright);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-eyebrow::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.6rem, 6vw, 5.2rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.2rem;
+            max-width: 700px;
+        }
+
+        .hero h1 .accent {
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 1.6vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 520px;
+            line-height: 1.7;
+            margin-bottom: 2.2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-stat-value {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1.1;
+        }
+
+        .hero-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 500;
+            margin-top: 0.2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.8rem;
+            border-radius: var(--radius);
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 0 30px var(--accent-glow), 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px var(--accent-glow), 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-hover);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: var(--accent-subtle);
+            transform: translateY(-2px);
+        }
+
+        /* ─── SECTION STYLES ─────────────────────────── */
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 0.6rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+            line-height: 1.65;
+            margin-bottom: 3rem;
+        }
+
+        /* ─── SERVICES GRID ──────────────────────────── */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.5rem;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .service-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent-border);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 30px var(--accent-glow);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius);
+            background: var(--accent-subtle);
+            border: 1px solid var(--accent-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+            transition: all var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: rgba(0, 150, 255, 0.15);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.12rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .service-tag {
+            display: inline-flex;
+            margin-top: 1rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--accent);
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid var(--accent-border);
+            background: var(--accent-subtle);
+        }
+
+        /* ─── SCHEDULE ────────────────────────────────── */
+        .schedule-section {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .schedule-col h3 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .schedule-col h3 .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 8px var(--green-glow);
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 0.35rem;
+        }
+
+        .schedule-table td {
+            padding: 0.7rem 1rem;
+            font-size: 0.88rem;
+            background: var(--bg-card);
+            transition: background var(--transition);
+        }
+
+        .schedule-table tr:hover td {
+            background: var(--bg-card-hover);
+        }
+
+        .schedule-table td:first-child {
+            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+            font-weight: 600;
+            color: var(--text-primary);
+            min-width: 110px;
+        }
+
+        .schedule-table td:last-child {
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            color: var(--text-secondary);
+        }
+
+        .schedule-note {
+            margin-top: 1.2rem;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-sm);
+            background: var(--accent-subtle);
+            border: 1px solid var(--accent-border);
+            font-size: 0.82rem;
+            color: var(--accent-bright);
+            line-height: 1.5;
+        }
+
+        /* ─── ABOUT ───────────────────────────────────── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            aspect-ratio: 16 / 10;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            margin-bottom: 1.2rem;
+        }
+
+        .about-text p strong {
+            color: var(--text-primary);
+        }
+
+        .about-highlight {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .about-highlight-item {
+            padding: 1rem 1.4rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            flex: 1;
+            text-align: center;
+            transition: all var(--transition);
+        }
+
+        .about-highlight-item:hover {
+            border-color: var(--accent-border);
+            background: var(--bg-card-hover);
+        }
+
+        .about-highlight-item .val {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        .about-highlight-item .lbl {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-top: 0.15rem;
+        }
+
+        /* ─── EQUIPMENT ───────────────────────────────── */
+        .brands-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .brand-chip {
+            padding: 0.55rem 1.4rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--bg-card);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+        }
+
+        .brand-chip:hover {
+            border-color: var(--accent-border);
+            color: var(--accent-bright);
+            background: var(--accent-subtle);
+        }
+
+        .equipment-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .equip-item {
+            padding: 0.8rem 1.1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all var(--transition);
+        }
+
+        .equip-item:hover {
+            border-color: var(--accent-border);
+            background: var(--bg-card-hover);
+        }
+
+        .equip-item::before {
+            content: "›";
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* ─── VIDEO EMBED ────────────────────────────── */
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: var(--text-muted);
+        }
+
+        .play-btn-fake {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .play-btn-fake::after {
+            content: "";
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 12px 0 12px 22px;
+            border-color: transparent transparent transparent white;
+            margin-left: 4px;
+        }
+
+        /* ─── LOCATION / MAP ─────────────────────────── */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .location-map {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            min-height: 300px;
+        }
+
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 340px;
+            border: 0;
+        }
+
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            padding: 1.2rem 1.4rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: all var(--transition);
+        }
+
+        .info-card:hover {
+            border-color: var(--accent-border);
+        }
+
+        .info-card-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.35rem;
+        }
+
+        .info-card-value {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .info-card-value a {
+            color: var(--accent-bright);
+            transition: color var(--transition);
+        }
+
+        .info-card-value a:hover {
+            color: var(--accent);
+        }
+
+        .directions-note {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            padding: 0.9rem 1.2rem;
+            background: var(--accent-subtle);
+            border: 1px solid var(--accent-border);
+            border-radius: var(--radius-sm);
+        }
+
+        /* ─── FOOTER ──────────────────────────────────── */
+        .footer {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border);
+            padding: 3.5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.2fr;
+            gap: 2.5rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand .nav-logo {
+            width: 32px;
+            height: 32px;
+            font-size: 0.9rem;
+        }
+
+        .footer-brand span {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .footer p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 280px;
+        }
+
+        .footer h4 {
+            font-family: var(--font-display);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            padding: 0.3rem 0;
+            transition: color var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-bright);
+        }
+
+        .footer-bottom {
+            margin-top: 2.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom-links a {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            transition: color var(--transition);
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--accent-bright);
+        }
+
+        /* ─── DIVIDER ─────────────────────────────────── */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-border), transparent);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ─── ANIMATIONS ──────────────────────────────── */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .animate {
+            opacity: 0;
+            animation: slideUp 0.7s var(--ease) forwards;
+        }
+
+        .animate.d1 {
+            animation-delay: 0.1s;
+        }
+
+        .animate.d2 {
+            animation-delay: 0.2s;
+        }
+
+        .animate.d3 {
+            animation-delay: 0.3s;
+        }
+
+        .animate.d4 {
+            animation-delay: 0.4s;
+        }
+
+        .animate.d5 {
+            animation-delay: 0.5s;
+        }
+
+        /* ─── RESPONSIVE ──────────────────────────────── */
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(10, 10, 15, 0.97);
+                backdrop-filter: blur(20px);
+                border-bottom: 1px solid var(--border);
+                padding: 1rem 1.5rem;
+                gap: 0.2rem;
+            }
+
+            .nav-links.open a {
+                padding: 0.7rem 0.5rem;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .hero {
+                min-height: 80vh;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-highlight {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-stat-value {
+                font-size: 1.5rem;
+            }
+
+            .btn {
+                padding: 0.75rem 1.3rem;
+                font-size: 0.88rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ════════════ ANNOUNCEMENT BAR ════════════ -->
+    <div class="announcement" id="announcementBar">
+        <p>📢 Closed daytime Feb 26th — Normal hours resume evenings & weekends. No league Feb 27th & Mar 6th (open play
+            6-10pm instead).</p>
+        <button class="announcement-close" id="dismissAnnouncement" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <!-- ════════════ NAVIGATION ══════════════════ -->
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a href="#" class="nav-brand">
+                <div class="nav-logo">TT</div>
+                <div class="nav-brand-text">Table Tennis <span>&amp; More</span></div>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#services">Services</a>
+                <a href="#schedule">Schedule</a>
+                <a href="#about">About</a>
+                <a href="#equipment">Pro Shop</a>
+                <a href="#location">Location</a>
+                <a href="#schedule" class="nav-cta">View Schedule</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ════════════ HERO ════════════════════════ -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="https://i0.wp.com/tabletennisandmore.com/az/wp-content/uploads/2022/12/20220917_151822-1.jpg?resize=1536%2C501&ssl=1"
+                alt="Table Tennis & More AZ facility with 10 professional tables">
+        </div>
+        <div class="hero-grid"></div>
+        <div class="container hero-content">
+            <div class="hero-eyebrow animate">Gilbert, AZ</div>
+            <h1 class="animate d1">Arizona's Premier <span class="accent">Table Tennis</span> Club.</h1>
+            <p class="hero-sub animate d2">10 professional tables. Elite coaching. Leagues, tournaments, and open play —
+                open 6 days a week in Gilbert, AZ.</p>
+            <div class="hero-stats animate d3">
+                <div class="hero-stat">
+                    <span class="hero-stat-value">10</span>
+                    <span class="hero-stat-label">Pro Tables</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value">6</span>
+                    <span class="hero-stat-label">Days / Week</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value">28+</span>
+                    <span class="hero-stat-label">Years Legacy</span>
+                </div>
+            </div>
+            <div class="hero-actions animate d4">
+                <a href="#schedule" class="btn btn-primary">View Schedule</a>
+                <a href="#about" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════ SERVICES ════════════════════ -->
+    <section class="section" id="services">
+        <div class="container">
+            <p class="section-label animate">What We Offer</p>
+            <h2 class="section-title animate d1">Train. Play. Compete.</h2>
+            <p class="section-desc animate d2">From casual open play to competitive leagues and elite coaching —
+                everything happens under one roof.</p>
+
+            <div class="services-grid">
+                <div class="service-card animate d1">
+                    <div class="service-icon">🏓</div>
+                    <h3>Open Play</h3>
+                    <p>Drop in any time during open hours. 10 professional-grade tables, climate controlled facility.
+                    </p>
+                    <span class="service-tag">Walk-in Welcome</span>
+                </div>
+                <div class="service-card animate d2">
+                    <div class="service-icon">🎯</div>
+                    <h3>Coaching & Training</h3>
+                    <p>Junior and adult group training sessions plus private lessons with experienced coaches.</p>
+                    <span class="service-tag">All Levels</span>
+                </div>
+                <div class="service-card animate d3">
+                    <div class="service-icon">🛒</div>
+                    <h3>Pro Shop</h3>
+                    <p>Professional equipment from Butterfly, Xiom, Gambler, and custom-made blades by Charlie.</p>
+                    <span class="service-tag">Premium Brands</span>
+                </div>
+                <div class="service-card animate d4">
+                    <div class="service-icon">🏆</div>
+                    <h3>Leagues & Events</h3>
+                    <p>Friday Night League, tournaments via Omnipong, plus corporate events and private parties.</p>
+                    <span class="service-tag">Every Friday</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ════════════ SCHEDULE ════════════════════ -->
+    <section class="section schedule-section" id="schedule">
+        <div class="container">
+            <p class="section-label animate">Weekly Hours</p>
+            <h2 class="section-title animate d1">Schedule</h2>
+            <p class="section-desc animate d2">Open play, group training, and league sessions — all in one view.</p>
+
+            <div class="schedule-grid animate d3">
+                <div class="schedule-col">
+                    <h3><span class="dot"></span> Open Play Hours</h3>
+                    <table class="schedule-table">
+                        <tr>
+                            <td>Monday</td>
+                            <td>10 AM – 5 PM &nbsp;•&nbsp; 7 PM – 10 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>10 AM – 4:30 PM &nbsp;•&nbsp; 6:30 PM – 10 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>10 AM – 5 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Thursday</td>
+                            <td>10 AM – 5 PM &nbsp;•&nbsp; 7 PM – 10 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td>6 PM – 7 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Saturday</td>
+                            <td>10 AM – 5 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>10 AM – 2 PM</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="schedule-col">
+                    <h3><span class="dot"></span> Group Training</h3>
+                    <table class="schedule-table">
+                        <tr>
+                            <td>Monday</td>
+                            <td>Jr. Training: 5 PM – 6 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>Group Training: 4:30 PM – 6:30 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>Jr. Training: 5 PM – 6 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Thursday</td>
+                            <td>Group Training: 4:30 PM – 6:30 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td>League Night: 7 PM – 10 PM</td>
+                        </tr>
+                    </table>
+                    <div class="schedule-note">
+                        ℹ️ &nbsp;Group training sessions are designated times — the tables are reserved for training
+                        only during those hours.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════ ABOUT ═══════════════════════ -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image animate">
+                    <img src="https://i0.wp.com/tabletennisandmore.com/az/wp-content/uploads/2022/12/20220917_151822-1.jpg?resize=1024%2C334&ssl=1"
+                        alt="Inside Table Tennis & More AZ club">
+                </div>
+                <div class="about-text">
+                    <p class="section-label animate">Our Story</p>
+                    <h2 class="section-title animate d1">Built for Players,<br>By Players.</h2>
+                    <p class="animate d2"><strong>Table Tennis & More (TT&M)</strong> was founded by Len Winkler in
+                        1996. Originally a full-time club, it was later handed to his son, <strong>Matt
+                            Winkler</strong>, who opened a dedicated facility in 2015 focused on building a competitive
+                        community of players — kids and adults alike.</p>
+                    <p class="animate d3">In September 2022, Matt moved TT&M to its current home in <strong>Gilbert,
+                            AZ</strong> and upgraded to 10 professional tables. The club is open 6 days a week with
+                        plenty of open play, group training, private lessons, leagues, and tournaments.</p>
+                    <div class="about-highlight animate d4">
+                        <div class="about-highlight-item">
+                            <div class="val">1996</div>
+                            <div class="lbl">Founded</div>
+                        </div>
+                        <div class="about-highlight-item">
+                            <div class="val">10</div>
+                            <div class="lbl">Pro Tables</div>
+                        </div>
+                        <div class="about-highlight-item">
+                            <div class="val">6</div>
+                            <div class="lbl">Days Open</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ════════════ EQUIPMENT / PRO SHOP ════════ -->
+    <section class="section" id="equipment">
+        <div class="container">
+            <p class="section-label animate">Pro Shop</p>
+            <h2 class="section-title animate d1">Professional Equipment</h2>
+            <p class="section-desc animate d2">We sell high-end professional table tennis brands. Come in and see what's
+                in stock, or call us to order something specific.</p>
+
+            <div class="brands-row animate d3">
+                <span class="brand-chip">Butterfly</span>
+                <span class="brand-chip">Xiom</span>
+                <span class="brand-chip">Gambler</span>
+                <span class="brand-chip">Donic</span>
+                <span class="brand-chip">Custom Blades by Charlie</span>
+            </div>
+
+            <div class="equipment-list animate d4">
+                <div class="equip-item">Custom Blades</div>
+                <div class="equip-item">Premade Paddles</div>
+                <div class="equip-item">Rubbers</div>
+                <div class="equip-item">Carrying Cases</div>
+                <div class="equip-item">Cleaners</div>
+                <div class="equip-item">Balls</div>
+                <div class="equip-item">Towels</div>
+                <div class="equip-item">Accessories</div>
+                <div class="equip-item">Ping Pong Tables</div>
+                <div class="equip-item">Training Robots</div>
+            </div>
+
+            <div style="margin-top: 2rem;" class="animate d5">
+                <a href="https://shop.butterflyonline.com/" target="_blank" rel="noopener" class="btn btn-outline">Shop
+                    Butterfly Online →</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ════════════ VIDEO ═══════════════════════ -->
+    <section class="section" id="video">
+        <div class="container" style="text-align: center;">
+            <p class="section-label animate">Featured</p>
+            <h2 class="section-title animate d1" style="margin-left: auto; margin-right: auto;">See TT&M in Action</h2>
+            <p class="section-desc animate d2" style="margin-left: auto; margin-right: auto;">Watch our mini-documentary
+                and see why players choose TT&M as their home court.</p>
+
+            <div class="video-container animate d3">
+                <div class="video-wrapper">
+                    <!-- Replace the src below with your YouTube embed URL -->
+                    <!-- <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="TT&M Mini Documentary" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> -->
+                    <div class="video-placeholder">
+                        <div class="play-btn-fake"></div>
+                        <span style="font-size: 0.9rem;">YouTube Mini-Doc — Coming Soon</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ════════════ LOCATION ════════════════════ -->
+    <section class="section" id="location">
+        <div class="container">
+            <p class="section-label animate">Find Us</p>
+            <h2 class="section-title animate d1">Visit the Club</h2>
+            <p class="section-desc animate d2">We're in Gilbert, AZ — just south of Queen Creek Rd off Greenfield.</p>
+
+            <div class="location-grid animate d3">
+                <div class="location-map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3333.8!2d-111.7327!3d33.2836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x872ba7e1b9d1e2a7%3A0x1c1d0b2e3f4a5b6c!2s4959+S+Greenfield+Rd%2C+Gilbert%2C+AZ+85298!5e0!3m2!1sen!2sus!4v1"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="Table Tennis & More AZ Map"></iframe>
+                </div>
+                <div class="location-info">
+                    <div class="info-card">
+                        <div class="info-card-label">Address</div>
+                        <div class="info-card-value">4959 S. Greenfield Rd.<br>Gilbert, AZ 85298</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-label">Contact</div>
+                        <div class="info-card-value">
+                            <a href="tel:6026781234">(602) 678-1234</a><br>
+                            <a href="mailto:matt@tabletennisandmore.com">matt@tabletennisandmore.com</a>
+                        </div>
+                    </div>
+                    <div class="directions-note">
+                        📍 The entrance is off Greenfield, just south of Queen Creek. Look for grey block walls on the
+                        east side — the numbers <strong>4959</strong> are on the wall of the north entrance. Turn left
+                        and drive through to the large building.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════ FOOTER ══════════════════════ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <div class="nav-logo">TT</div>
+                        <span>Table Tennis & More AZ</span>
+                    </div>
+                    <p>Arizona's premier table tennis facility. Open play, elite coaching, leagues, tournaments, and
+                        professional equipment — since 1996.</p>
+                </div>
+                <div>
+                    <h4>Navigate</h4>
+                    <div class="footer-links">
+                        <a href="#services">Services</a>
+                        <a href="#schedule">Schedule</a>
+                        <a href="#about">About</a>
+                        <a href="#equipment">Pro Shop</a>
+                        <a href="#location">Location</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Programs</h4>
+                    <div class="footer-links">
+                        <a href="#services">Open Play</a>
+                        <a href="#schedule">Group Training</a>
+                        <a href="#services">Private Lessons</a>
+                        <a href="#services">Friday Night League</a>
+                        <a href="https://www.omnipong.com/t-tourney.asp?e=0" target="_blank"
+                            rel="noopener">Tournaments</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <div class="footer-links">
+                        <a href="tel:6026781234">(602) 678-1234</a>
+                        <a href="mailto:matt@tabletennisandmore.com">matt@tabletennisandmore.com</a>
+                        <a href="https://tabletennisandmore.com/az/azevents/" target="_blank" rel="noopener">Corporate
+                            Events</a>
+                        <a href="https://tabletennisandmore.com/az/wp-content/uploads/2022/06/RELEASE-AND-WAIVER-OF-LIABILITY.pdf"
+                            target="_blank" rel="noopener">Liability Waiver</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Table Tennis & More AZ. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="https://tabletennisandmore.com/az/tabletennisandmore/" target="_blank"
+                        rel="noopener">Original Site</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ════════════ SCRIPTS ═════════════════════ -->
+    <script>
+        // ─── Announcement dismiss ───
+        const announcement = document.getElementById('announcementBar');
+        const dismissBtn = document.getElementById('dismissAnnouncement');
+        if (dismissBtn) {
+            dismissBtn.addEventListener('click', () => {
+                announcement.classList.add('dismissed');
+            });
+        }
+
+        // ─── Mobile nav toggle ───
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+            });
+            // Close on link click
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                });
+            });
+        }
+
+        // ─── Intersection Observer for scroll animations ───
+        const animateEls = document.querySelectorAll('.animate');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+            animateEls.forEach(el => {
+                el.style.animationPlayState = 'paused';
+                observer.observe(el);
+            });
+        } else {
+            // Fallback: just show everything
+            animateEls.forEach(el => { el.style.opacity = '1'; });
+        }
+
+        // ─── Smooth scroll for all anchor links ───
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = document.querySelector('.nav')?.offsetHeight || 0;
+                    const y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ─── Nav background on scroll ───
+        const nav = document.querySelector('.nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.borderBottomColor = 'rgba(255,255,255,0.08)';
+                nav.style.background = 'rgba(10, 10, 15, 0.95)';
+            } else {
+                nav.style.borderBottomColor = 'rgba(255,255,255,0.04)';
+                nav.style.background = 'rgba(10, 10, 15, 0.85)';
+            }
+        });
+
+        // ─── Children notice (age waiver) ───
+        console.log('⚠️ All new customers must sign a waiver. Children under 18 must be accompanied by an adult.');
+    </script>
+</body>
+
+</html>

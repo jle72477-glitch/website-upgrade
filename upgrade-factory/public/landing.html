@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Website Upgrades — $100 Premium Modernization</title>
+    <meta name="description"
+        content="Premium website modernization. 24-hour turnaround available. Only 10 slots per day.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0B0B0F;
+            --bg2: #111118;
+            --bg3: #1a1a24;
+            --surface: rgba(255, 255, 255, .04);
+            --surface2: rgba(255, 255, 255, .07);
+            --border: rgba(255, 255, 255, .08);
+            --border2: rgba(255, 255, 255, .14);
+            --accent: #6366f1;
+            --accent2: #818cf8;
+            --accent-glow: rgba(99, 102, 241, .25);
+            --cyan: #22d3ee;
+            --cyan-glow: rgba(34, 211, 238, .2);
+            --green: #34d399;
+            --red: #f87171;
+            --gold: #fbbf24;
+            --text: #f5f5f7;
+            --text2: #a1a1aa;
+            --text3: #52525b;
+            --radius: 16px;
+            --rSm: 10px;
+            --rXs: 6px;
+            --ease: cubic-bezier(.22, 1, .36, 1);
+            --font: 'Inter', system-ui, sans-serif
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-glow) transparent
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        ul {
+            list-style: none
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.5rem
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .3rem .9rem;
+            border: 1px solid var(--border2);
+            border-radius: 999px;
+            font-size: .7rem;
+            font-weight: 600;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            color: var(--accent2);
+            background: rgba(99, 102, 241, .06)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            padding: .85rem 2rem;
+            border-radius: 999px;
+            font-family: var(--font);
+            font-size: .85rem;
+            font-weight: 600;
+            letter-spacing: .3px;
+            cursor: pointer;
+            transition: all .3s var(--ease);
+            border: none
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #4f46e5);
+            color: #fff;
+            box-shadow: 0 0 30px var(--accent-glow), 0 4px 16px rgba(0, 0, 0, .4)
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 50px var(--accent-glow), 0 8px 30px rgba(0, 0, 0, .5)
+        }
+
+        .btn-ghost {
+            background: 0 0;
+            color: var(--text);
+            border: 1px solid var(--border2)
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(99, 102, 241, .06)
+        }
+
+        .section {
+            padding: 6rem 0;
+            position: relative
+        }
+
+        .section-label {
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent2);
+            margin-bottom: .6rem
+        }
+
+        .section-title {
+            font-size: clamp(1.7rem, 4vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -.02em;
+            line-height: 1.15;
+            margin-bottom: .8rem
+        }
+
+        .section-desc {
+            font-size: .95rem;
+            color: var(--text2);
+            max-width: 500px
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border2), transparent);
+            margin: 0 auto;
+            max-width: 600px
+        }
+
+        /* NAV */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            transition: all .3s var(--ease)
+        }
+
+        .nav.scrolled {
+            background: rgba(11, 11, 15, .92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border)
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0
+        }
+
+        .nav-brand {
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: -.01em;
+            display: flex;
+            align-items: center;
+            gap: .5rem
+        }
+
+        .nav-brand .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow)
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: .2rem
+        }
+
+        .nav-links a {
+            padding: .45rem .8rem;
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--text2);
+            border-radius: var(--rXs);
+            transition: all .3s
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            background: var(--surface2)
+        }
+
+        .nav-cta {
+            background: var(--accent) !important;
+            color: #fff !important;
+            font-weight: 700 !important;
+            padding: .45rem 1.2rem !important;
+            border-radius: 999px !important
+        }
+
+        .nav-toggle {
+            display: none;
+            background: 0 0;
+            border: 1px solid var(--border);
+            border-radius: var(--rXs);
+            cursor: pointer;
+            padding: .45rem;
+            flex-direction: column;
+            gap: 3px
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 18px;
+            height: 1.5px;
+            background: var(--text);
+            border-radius: 2px
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 5rem;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -30%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+            filter: blur(80px);
+            pointer-events: none
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -20%;
+            left: -15%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--cyan-glow), transparent 70%);
+            filter: blur(80px);
+            pointer-events: none
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-weight: 900;
+            letter-spacing: -.03em;
+            line-height: 1.05;
+            margin-bottom: 1.5rem
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            background: linear-gradient(135deg, var(--accent2), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--text2);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            max-width: 520px
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2rem
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column
+        }
+
+        .stat-num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -.02em;
+            color: var(--text)
+        }
+
+        .stat-label {
+            font-size: .72rem;
+            font-weight: 500;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: .6px
+        }
+
+        .slots-live {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .5rem 1rem;
+            background: rgba(52, 211, 153, .06);
+            border: 1px solid rgba(52, 211, 153, .15);
+            border-radius: 999px;
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--green);
+            margin-bottom: 1.8rem
+        }
+
+        .slots-live .pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 2s infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(52, 211, 153, .4)
+            }
+
+            70% {
+                box-shadow: 0 0 0 8px transparent
+            }
+        }
+
+        /* BEFORE/AFTER SLIDER */
+        .ba-section {
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border)
+        }
+
+        .ba-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center
+        }
+
+        .ba-slider {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            aspect-ratio: 16/9;
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: col-resize;
+            border: 1px solid var(--border2);
+            background: #000
+        }
+
+        .ba-slider img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            user-select: none
+        }
+
+        .ba-after {
+            clip-path: inset(0 0 0 0)
+        }
+
+        .ba-before {
+            clip-path: inset(0 50% 0 0)
+        }
+
+        .ba-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            pointer-events: none
+        }
+
+        .ba-handle::after {
+            content: "⟺";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .85rem;
+            box-shadow: 0 0 20px var(--accent-glow);
+            pointer-events: none
+        }
+
+        .ba-label {
+            position: absolute;
+            bottom: 1rem;
+            padding: .3rem .8rem;
+            border-radius: 999px;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            z-index: 5;
+            pointer-events: none
+        }
+
+        .ba-label-old {
+            left: 1rem;
+            background: rgba(248, 113, 113, .15);
+            color: var(--red);
+            border: 1px solid rgba(248, 113, 113, .2)
+        }
+
+        .ba-label-new {
+            right: 1rem;
+            background: rgba(52, 211, 153, .1);
+            color: var(--green);
+            border: 1px solid rgba(52, 211, 153, .2)
+        }
+
+        .ba-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            width: 100%;
+            max-width: 900px
+        }
+
+        .ba-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all .3s var(--ease)
+        }
+
+        .ba-card:hover {
+            border-color: var(--border2);
+            transform: translateY(-3px)
+        }
+
+        .ba-card img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover
+        }
+
+        .ba-card-info {
+            padding: 1rem 1.2rem
+        }
+
+        .ba-card-info h4 {
+            font-size: .85rem;
+            font-weight: 700;
+            margin-bottom: .2rem
+        }
+
+        .ba-card-info p {
+            font-size: .75rem;
+            color: var(--text3)
+        }
+
+        /* BOOKING ENGINE */
+        .booking-section {
+            background: var(--bg)
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: start
+        }
+
+        .booking-left {
+            position: sticky;
+            top: 6rem
+        }
+
+        .calendar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem
+        }
+
+        .cal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem
+        }
+
+        .cal-header h3 {
+            font-size: .95rem;
+            font-weight: 700
+        }
+
+        .cal-nav {
+            display: flex;
+            gap: .3rem
+        }
+
+        .cal-nav button {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--rXs);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .85rem;
+            transition: all .2s
+        }
+
+        .cal-nav button:hover {
+            border-color: var(--accent);
+            color: var(--accent)
+        }
+
+        .cal-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center
+        }
+
+        .cal-day-name {
+            font-size: .65rem;
+            font-weight: 600;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            padding: .4rem 0
+        }
+
+        .cal-day {
+            padding: .5rem;
+            border-radius: var(--rXs);
+            font-size: .82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all .2s;
+            position: relative;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .cal-day:hover {
+            background: var(--surface2)
+        }
+
+        .cal-day.today {
+            border: 1px solid var(--accent);
+            color: var(--accent)
+        }
+
+        .cal-day.selected {
+            background: var(--accent) !important;
+            color: #fff
+        }
+
+        .cal-day.booked {
+            color: var(--text3);
+            cursor: not-allowed;
+            opacity: .4;
+            text-decoration: line-through
+        }
+
+        .cal-day.booked:hover {
+            background: 0 0
+        }
+
+        .cal-day.past {
+            color: var(--text3);
+            opacity: .25;
+            cursor: not-allowed
+        }
+
+        .cal-day.empty {
+            cursor: default
+        }
+
+        .cal-day .slots-left {
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: .5rem;
+            font-weight: 700;
+            color: var(--green);
+            white-space: nowrap
+        }
+
+        .cal-day.booked .slots-left {
+            color: var(--red)
+        }
+
+        .booking-form {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem
+        }
+
+        .form-label {
+            display: block;
+            font-size: .75rem;
+            font-weight: 600;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: .4rem
+        }
+
+        .form-input {
+            width: 100%;
+            padding: .7rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--rSm);
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: .88rem;
+            transition: all .2s
+        }
+
+        .form-input:focus {
+            outline: 0;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow)
+        }
+
+        .form-input::placeholder {
+            color: var(--text3)
+        }
+
+        .rush-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, .06), rgba(34, 211, 238, .04));
+            border: 1px solid var(--border2);
+            border-radius: var(--rSm)
+        }
+
+        .rush-info h4 {
+            font-size: .88rem;
+            font-weight: 700;
+            margin-bottom: .15rem
+        }
+
+        .rush-info p {
+            font-size: .72rem;
+            color: var(--text2)
+        }
+
+        .toggle {
+            position: relative;
+            width: 48px;
+            height: 26px;
+            border-radius: 999px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all .3s;
+            flex-shrink: 0
+        }
+
+        .toggle.on {
+            background: var(--accent);
+            border-color: var(--accent)
+        }
+
+        .toggle::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #fff;
+            transition: all .3s var(--ease);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .3)
+        }
+
+        .toggle.on::after {
+            left: 24px
+        }
+
+        .price-summary {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--rSm);
+            padding: 1rem;
+            margin-top: 1rem
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: .85rem;
+            padding: .3rem 0
+        }
+
+        .price-row.total {
+            border-top: 1px solid var(--border);
+            padding-top: .7rem;
+            margin-top: .4rem;
+            font-weight: 800;
+            font-size: 1.1rem
+        }
+
+        .price-row .label {
+            color: var(--text2)
+        }
+
+        .booked-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            padding: .2rem .6rem;
+            border-radius: 999px;
+            font-size: .6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            background: rgba(248, 113, 113, .08);
+            color: var(--red);
+            border: 1px solid rgba(248, 113, 113, .15)
+        }
+
+        .available-badge {
+            background: rgba(52, 211, 153, .06);
+            color: var(--green);
+            border-color: rgba(52, 211, 153, .15)
+        }
+
+        .selected-date {
+            padding: 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--rSm);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .selected-date .date-text {
+            font-size: .9rem;
+            font-weight: 600
+        }
+
+        .selected-date .slots-text {
+            font-size: .75rem;
+            color: var(--green);
+            font-weight: 600
+        }
+
+        /* HOW IT WORKS */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem
+        }
+
+        .step-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: all .3s var(--ease);
+            position: relative
+        }
+
+        .step-card:hover {
+            border-color: var(--border2);
+            transform: translateY(-4px)
+        }
+
+        .step-num {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            opacity: .2;
+            position: absolute;
+            top: .8rem;
+            right: 1rem;
+            line-height: 1
+        }
+
+        .step-icon {
+            font-size: 1.8rem;
+            margin-bottom: 1rem
+        }
+
+        .step-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: .4rem
+        }
+
+        .step-card p {
+            font-size: .85rem;
+            color: var(--text2);
+            line-height: 1.6
+        }
+
+        /* PRICING */
+        .pricing-card {
+            background: var(--surface);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            text-align: center;
+            max-width: 440px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden
+        }
+
+        .pricing-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--cyan))
+        }
+
+        .pricing-amount {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: -.03em;
+            margin: .8rem 0
+        }
+
+        .pricing-amount sup {
+            font-size: 1.5rem;
+            vertical-align: super;
+            opacity: .6
+        }
+
+        .pricing-features {
+            text-align: left;
+            margin: 1.5rem 0
+        }
+
+        .pricing-features li {
+            padding: .5rem 0;
+            font-size: .88rem;
+            color: var(--text2);
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            color: var(--green);
+            font-weight: 700;
+            font-size: .75rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(52, 211, 153, .08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0
+        }
+
+        /* AUTH */
+        .google-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .7rem 1.4rem;
+            border: 1px solid var(--border2);
+            border-radius: var(--rSm);
+            background: var(--surface);
+            font-family: var(--font);
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: all .3s
+        }
+
+        .google-btn:hover {
+            border-color: var(--accent);
+            background: var(--surface2)
+        }
+
+        .google-btn svg {
+            width: 18px;
+            height: 18px
+        }
+
+        /* FOOTER */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 0 1.5rem;
+            background: var(--bg)
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem
+        }
+
+        .footer p {
+            font-size: .78rem;
+            color: var(--text3)
+        }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .7s var(--ease), transform .7s var(--ease)
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .reveal.d1 {
+            transition-delay: .1s
+        }
+
+        .reveal.d2 {
+            transition-delay: .2s
+        }
+
+        .reveal.d3 {
+            transition-delay: .3s
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .7);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center
+        }
+
+        .modal-overlay.show {
+            display: flex
+        }
+
+        .modal {
+            background: var(--bg2);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            max-width: 420px;
+            width: 90%;
+            text-align: center
+        }
+
+        .modal h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: .5rem
+        }
+
+        .modal p {
+            font-size: .88rem;
+            color: var(--text2);
+            margin-bottom: 1.5rem
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:1024px) {
+            .booking-grid {
+                grid-template-columns: 1fr
+            }
+
+            .booking-left {
+                position: static
+            }
+        }
+
+        @media(max-width:768px) {
+            .nav-links {
+                display: none
+            }
+
+            .nav-toggle {
+                display: flex
+            }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(11, 11, 15, .97);
+                backdrop-filter: blur(20px);
+                border-bottom: 1px solid var(--border);
+                padding: 1rem 1.5rem
+            }
+
+            .hero h1 {
+                font-size: 2.2rem
+            }
+
+            .hero-stats {
+                gap: 1.5rem
+            }
+
+            .stat-num {
+                font-size: 1.4rem
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr
+            }
+
+            .ba-cards {
+                grid-template-columns: 1fr
+            }
+
+            .booking-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:480px) {
+            .container {
+                padding: 0 1rem
+            }
+
+            .section {
+                padding: 4rem 0
+            }
+
+            .hero h1 {
+                font-size: 1.8rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav class="nav" id="mainNav">
+        <div class="container nav-inner">
+            <a href="#" class="nav-brand"><span class="dot"></span>WebUpgrade</a>
+            <div class="nav-links" id="navLinks">
+                <a href="#portfolio">Portfolio</a><a href="#how">How It Works</a><a href="#booking">Book</a><a
+                    href="#pricing">Pricing</a>
+                <a href="#booking" class="nav-cta">Claim Your Slot</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge reveal">🚀 Limited Availability</div>
+                <div class="slots-live reveal" style="margin-top:1rem"><span class="pulse"></span><span id="heroSlots">7
+                        Slots Left Today</span></div>
+                <h1 class="reveal">Your Website Looks Like 2008.<br><em>Let's Fix That for $100.</em></h1>
+                <p class="hero-sub reveal">Premium modernization by a real designer. Not a template swap — a full visual
+                    overhaul. 24-hour rush turnaround available. Only <strong>10 slots per day</strong>.</p>
+                <div class="hero-actions reveal">
+                    <a href="#booking" class="btn btn-primary">Claim Your Slot →</a>
+                    <a href="#portfolio" class="btn btn-ghost">See My Work</a>
+                </div>
+                <div class="hero-stats reveal">
+                    <div class="stat"><span class="stat-num" id="statCount">142+</span><span class="stat-label">Sites
+                            Upgraded</span></div>
+                    <div class="stat"><span class="stat-num">24hr</span><span class="stat-label">Rush Option</span>
+                    </div>
+                    <div class="stat"><span class="stat-num">$100</span><span class="stat-label">Flat Rate</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEFORE/AFTER -->
+    <section class="section ba-section" id="portfolio">
+        <div class="container ba-container">
+            <div class="section-header" style="text-align:center;margin-bottom:2.5rem">
+                <p class="section-label reveal">Portfolio</p>
+                <h2 class="section-title reveal">Drag to Reveal the Upgrade</h2>
+                <p class="section-desc reveal" style="margin:0 auto">See real client results. Drag the slider to compare
+                    old vs. new designs.</p>
+            </div>
+            <div class="ba-slider reveal" id="baSlider">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect fill='%230e4429' width='1600' height='900'/%3E%3Ctext x='800' y='420' text-anchor='middle' fill='%2334d399' font-family='Inter' font-size='48' font-weight='700'%3EUpgraded Design%3C/text%3E%3Ctext x='800' y='480' text-anchor='middle' fill='%2334d399' font-family='Inter' font-size='24' opacity='.6'%3EModern • Fast • Mobile-First%3C/text%3E%3C/svg%3E"
+                    alt="After" class="ba-after">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect fill='%23331111' width='1600' height='900'/%3E%3Ctext x='800' y='420' text-anchor='middle' fill='%23f87171' font-family='serif' font-size='48'%3EOld Website%3C/text%3E%3Ctext x='800' y='480' text-anchor='middle' fill='%23f87171' font-family='serif' font-size='24' opacity='.6'%3EOutdated • Slow • Broken Layout%3C/text%3E%3C/svg%3E"
+                    alt="Before" class="ba-before" id="baBefore">
+                <div class="ba-handle" id="baHandle"></div>
+                <span class="ba-label ba-label-old">Before</span>
+                <span class="ba-label ba-label-new">After</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:3rem">
+                <p class="section-label reveal">Process</p>
+                <h2 class="section-title reveal">Three Steps. That's It.</h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card reveal d1"><span class="step-num">01</span>
+                    <div class="step-icon">🔗</div>
+                    <h3>Submit Your URL</h3>
+                    <p>Drop your current website URL into the booking form. We'll analyze the structure, content, and
+                        pain points.</p>
+                </div>
+                <div class="step-card reveal d2"><span class="step-num">02</span>
+                    <div class="step-icon">💳</div>
+                    <h3>Pay $100 Flat</h3>
+                    <p>Secure checkout via Stripe. No hidden fees. Optional 24hr rush delivery available for $49 extra.
+                    </p>
+                </div>
+                <div class="step-card reveal d3"><span class="step-num">03</span>
+                    <div class="step-icon">🚀</div>
+                    <h3>Get Your Upgrade</h3>
+                    <p>Receive a fully redesigned, modern, mobile-responsive website delivered to your inbox within 3–5
+                        days (or 24hrs with rush).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BOOKING ENGINE -->
+    <section class="section booking-section" id="booking">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:3rem">
+                <p class="section-label reveal">Book Now</p>
+                <h2 class="section-title reveal">Claim Your Upgrade Slot</h2>
+                <p class="section-desc reveal" style="margin:0 auto">Only 10 slots per day. Pick a date, enter your URL,
+                    and you're in.</p>
+            </div>
+            <div class="booking-grid">
+                <!-- Calendar -->
+                <div class="booking-left reveal">
+                    <div class="calendar">
+                        <div class="cal-header">
+                            <h3 id="calMonth">February 2026</h3>
+                            <div class="cal-nav"><button id="calPrev">‹</button><button id="calNext">›</button></div>
+                        </div>
+                        <div class="cal-days" id="calGrid"></div>
+                    </div>
+                    <div id="selectedInfo" style="display:none" class="selected-date">
+                        <span class="date-text" id="selectedDateText">—</span>
+                        <span class="slots-text" id="selectedSlots">—</span>
+                    </div>
+                </div>
+                <!-- Form -->
+                <div class="booking-form reveal">
+                    <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:.3rem">Your Details</h3>
+                    <p style="font-size:.8rem;color:var(--text3);margin-bottom:1.2rem">Fill in your info and we'll
+                        handle the rest.</p>
+                    <div class="form-group">
+                        <label class="form-label">Current Website URL *</label>
+                        <input class="form-input" type="url" id="urlInput" placeholder="https://youroldsite.com"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Your Email *</label>
+                        <input class="form-input" type="email" id="emailInput" placeholder="you@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notes (optional)</label>
+                        <textarea class="form-input" id="notesInput" placeholder="Any specific requests..." rows="3"
+                            style="resize:vertical"></textarea>
+                    </div>
+                    <div class="rush-toggle" style="margin-bottom:1rem">
+                        <div class="rush-info">
+                            <h4>⚡ Rush Delivery (24hrs)</h4>
+                            <p>Skip the line — get your upgrade tomorrow. +$49</p>
+                        </div>
+                        <div class="toggle" id="rushToggle"></div>
+                    </div>
+                    <div class="price-summary">
+                        <div class="price-row"><span class="label">Website Upgrade</span><span>$100.00</span></div>
+                        <div class="price-row" id="rushRow" style="display:none"><span class="label">Rush
+                                Delivery</span><span>$49.00</span></div>
+                        <div class="price-row total"><span>Total</span><span id="totalPrice">$100.00</span></div>
+                    </div>
+                    <button class="btn btn-primary" style="width:100%;margin-top:1.2rem;padding:1rem" id="checkoutBtn"
+                        disabled>
+                        Select a Date to Continue
+                    </button>
+                    <p style="font-size:.68rem;color:var(--text3);text-align:center;margin-top:.8rem">Secure payment via
+                        Stripe. Money-back guarantee if not satisfied.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+        <div class="container" style="text-align:center">
+            <p class="section-label reveal">Pricing</p>
+            <h2 class="section-title reveal" style="margin-bottom:2rem">Simple, Transparent Pricing</h2>
+            <div class="pricing-card reveal">
+                <p class="section-label">One-Time Payment</p>
+                <div class="pricing-amount">$100</div>
+                <p style="font-size:.88rem;color:var(--text2);margin-bottom:1rem">Per website upgrade. No subscriptions.
+                    No hidden fees.</p>
+                <ul class="pricing-features">
+                    <li>Complete visual redesign</li>
+                    <li>Mobile-responsive layout</li>
+                    <li>Modern UI/UX best practices</li>
+                    <li>SEO-optimized structure</li>
+                    <li>Performance optimization</li>
+                    <li>3–5 day delivery</li>
+                    <li>1 round of revisions included</li>
+                    <li>Source code delivered to you</li>
+                </ul>
+                <a href="#booking" class="btn btn-primary" style="width:100%;margin-top:1.5rem">Claim Your Slot →</a>
+                <p style="font-size:.72rem;color:var(--text3);margin-top:.8rem">Optional: +$49 for 24hr Rush Delivery
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <h3>Sign In to Track Your Order</h3>
+            <p>Use Google to log in — no new passwords to remember.</p>
+            <button class="google-btn" onclick="document.getElementById('loginModal').classList.remove('show')">
+                <svg viewBox="0 0 24 24">
+                    <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" />
+                    <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                    <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                    <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                </svg>
+                Continue with Google
+            </button>
+            <p style="font-size:.7rem;color:var(--text3);margin-top:1rem">We only access your email. Nothing else.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 WebUpgrade. All rights reserved.</p>
+            <p style="color:var(--text2)">Built with precision. ✦</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* ── Slot Data (simulated DB) ───────────── */
+            const slotDB = {};
+            function getBookings(dateStr) {
+                if (!slotDB[dateStr]) slotDB[dateStr] = Math.floor(Math.random() * 6);
+                return slotDB[dateStr];
+            }
+            function slotsLeft(dateStr) { return Math.max(0, 10 - getBookings(dateStr)); }
+
+            /* ── Calendar ───────────────────────────── */
+            let curYear = 2026, curMonth = 1, selectedDate = null;
+            const calGrid = document.getElementById('calGrid');
+            const calMonth = document.getElementById('calMonth');
+            const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+            function renderCal() {
+                calMonth.textContent = months[curMonth] + ' ' + curYear;
+                calGrid.innerHTML = '';
+                dayNames.forEach(d => { const el = document.createElement('div'); el.className = 'cal-day-name'; el.textContent = d; calGrid.appendChild(el); });
+                const first = new Date(curYear, curMonth, 1).getDay();
+                const daysIn = new Date(curYear, curMonth + 1, 0).getDate();
+                const today = new Date(); today.setHours(0, 0, 0, 0);
+                for (let i = 0; i < first; i++) { const e = document.createElement('div'); e.className = 'cal-day empty'; calGrid.appendChild(e); }
+                for (let d = 1; d <= daysIn; d++) {
+                    const el = document.createElement('div');
+                    el.className = 'cal-day';
+                    el.textContent = d;
+                    const dt = new Date(curYear, curMonth, d);
+                    const ds = dt.toISOString().split('T')[0];
+                    if (dt < today) { el.classList.add('past'); }
+                    else {
+                        const left = slotsLeft(ds);
+                        if (left === 0) { el.classList.add('booked'); const b = document.createElement('span'); b.className = 'slots-left'; b.textContent = 'FULL'; el.appendChild(b); }
+                        else {
+                            const s = document.createElement('span'); s.className = 'slots-left'; s.textContent = left + ' left'; el.appendChild(s);
+                            el.addEventListener('click', () => selectDate(ds, d, left));
+                        }
+                    }
+                    if (selectedDate === ds) el.classList.add('selected');
+                    calGrid.appendChild(el);
+                }
+            }
+
+            function selectDate(ds, day, left) {
+                selectedDate = ds;
+                renderCal();
+                document.getElementById('selectedInfo').style.display = 'flex';
+                document.getElementById('selectedDateText').textContent = months[curMonth] + ' ' + day + ', ' + curYear;
+                document.getElementById('selectedSlots').textContent = left + ' of 10 slots available';
+                document.getElementById('selectedSlots').className = 'slots-text' + (left <= 3 ? ' low' : '');
+                if (left <= 3) document.getElementById('selectedSlots').style.color = 'var(--gold)';
+                else document.getElementById('selectedSlots').style.color = 'var(--green)';
+                const btn = document.getElementById('checkoutBtn');
+                btn.disabled = false; btn.textContent = 'Proceed to Checkout — ' + (isRush ? '$149.00' : '$100.00');
+            }
+
+            document.getElementById('calPrev').addEventListener('click', () => { curMonth--; if (curMonth < 0) { curMonth = 11; curYear--; } renderCal(); });
+            document.getElementById('calNext').addEventListener('click', () => { curMonth++; if (curMonth > 11) { curMonth = 0; curYear++; } renderCal(); });
+            renderCal();
+
+            // Today slots for hero
+            const todayStr = new Date().toISOString().split('T')[0];
+            slotDB[todayStr] = 3;
+            document.getElementById('heroSlots').textContent = slotsLeft(todayStr) + ' Slots Left Today';
+
+            /* ── Rush Toggle ────────────────────────── */
+            let isRush = false;
+            const rushToggle = document.getElementById('rushToggle');
+            rushToggle.addEventListener('click', () => {
+                isRush = !isRush;
+                rushToggle.classList.toggle('on', isRush);
+                document.getElementById('rushRow').style.display = isRush ? 'flex' : 'none';
+                document.getElementById('totalPrice').textContent = isRush ? '$149.00' : '$100.00';
+                const btn = document.getElementById('checkoutBtn');
+                if (selectedDate) btn.textContent = 'Proceed to Checkout — ' + (isRush ? '$149.00' : '$100.00');
+            });
+
+            /* ── Checkout ───────────────────────────── */
+            document.getElementById('checkoutBtn').addEventListener('click', () => {
+                const url = document.getElementById('urlInput').value;
+                const email = document.getElementById('emailInput').value;
+                if (!selectedDate) { alert('Please select a date.'); return; }
+                if (!url) { alert('Please enter your website URL.'); return; }
+                if (!email) { alert('Please enter your email.'); return; }
+                document.getElementById('loginModal').classList.add('show');
+            });
+            document.getElementById('loginModal').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('show'); });
+
+            /* ── Before/After Slider ────────────────── */
+            const slider = document.getElementById('baSlider');
+            const before = document.getElementById('baBefore');
+            const handle = document.getElementById('baHandle');
+            let dragging = false;
+            function updateSlider(x) {
+                const rect = slider.getBoundingClientRect();
+                let pct = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+                before.style.clipPath = 'inset(0 ' + (100 - pct * 100) + '% 0 0)';
+                handle.style.left = pct * 100 + '%';
+            }
+            slider.addEventListener('mousedown', () => dragging = true);
+            slider.addEventListener('touchstart', () => dragging = true, { passive: true });
+            window.addEventListener('mouseup', () => dragging = false);
+            window.addEventListener('touchend', () => dragging = false);
+            window.addEventListener('mousemove', e => { if (dragging) updateSlider(e.clientX); });
+            window.addEventListener('touchmove', e => { if (dragging) updateSlider(e.touches[0].clientX); }, { passive: true });
+
+            /* ── Nav ────────────────────────────────── */
+            const nav = document.getElementById('mainNav');
+            window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50), { passive: true });
+            document.getElementById('navToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+            document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+
+            /* ── Smooth scroll ──────────────────────── */
+            document.querySelectorAll('a[href^="#"]').forEach(a => {
+                a.addEventListener('click', function (e) {
+                    e.preventDefault(); const t = document.querySelector(this.getAttribute('href'));
+                    if (t) { window.scrollTo({ top: t.getBoundingClientRect().top + pageYOffset - 70, behavior: 'smooth' }); }
+                });
+            });
+
+            /* ── Reveal ─────────────────────────────── */
+            const revs = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const obs = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+                revs.forEach(el => obs.observe(el));
+            } else revs.forEach(el => el.classList.add('visible'));
+
+        })();
+    </script>
+</body>
+
+</html>
